@@ -16,9 +16,13 @@ watch_dir = ["src", "pages", "public", "config.yaml"]
 [assets]
 directory = "./out"
 
-[triggers]
+# NOTE: the deploy workflow publishes with `--env production` (wrangler-action
+# environment: production), which creates the Worker "<name>-production".
+# Root [triggers] do NOT apply to environment deployments, so the cron must be
+# declared on the production environment explicitly.
 # */5 keeps KV writes at 288/day, well inside the Workers free tier (1,000 KV writes/day).
 # The upstream default of every minute (1,440/day) exceeds the free KV quota.
+[env.production.triggers]
 crons = ["*/5 * * * *"]
 
 # No id on purpose: on `wrangler deploy` / `versions upload` Wrangler 4 reuses
