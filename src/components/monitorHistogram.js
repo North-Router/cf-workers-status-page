@@ -3,19 +3,21 @@ import config from '../config'
 import { useIsClient } from '../functions/helpers'
 import MonitorDayAverage from './monitorDayAverage'
 
-export default function MonitorHistogram({ monitorId, kvMonitor }) {
+export default function MonitorHistogram({ monitorId, kvMonitor, now }) {
   const isClient = useIsClient()
 
-  // create date and set date - daysInHistogram for the first day of the histogram
-  let date = new Date()
-  date.setDate(date.getDate() - config.settings.daysInHistogram)
+  // create date and set date - daysInHistogram for the first day of the
+  // histogram; all math is UTC and "today" is pinned to the server's
+  // last-update time so the bars line up with computeUptime's window
+  let date = now ? new Date(now) : new Date()
+  date.setUTCDate(date.getUTCDate() - config.settings.daysInHistogram)
 
   let content = null
 
   if (isClient) {
     content = Array.from(Array(config.settings.daysInHistogram).keys()).map(
       (key) => {
-        date.setDate(date.getDate() + 1)
+        date.setUTCDate(date.getUTCDate() + 1)
         const dayInHistogram = date.toISOString().split('T')[0]
 
         let bg = ''
@@ -62,10 +64,7 @@ export default function MonitorHistogram({ monitorId, kvMonitor }) {
   }
 
   return (
-    <div
-      key={`${monitorId}-histogram`}
-      className="flex flex-row items-center histogram"
-    >
+    <div key={`${monitorId}-histogram`} className="histogram">
       {content}
     </div>
   )

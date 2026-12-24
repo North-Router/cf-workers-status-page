@@ -1,15 +1,14 @@
 import config from '../config'
 
 const classes = {
-  gray: 'bg-gray-200 text-gray-800 dark:bg-gray-800 dark:text-gray-200',
-  green: 'bg-green-200 text-green-800 dark:bg-green-800 dark:text-green-200',
-  yellow:
-    'bg-yellow-200 text-yellow-800 dark:bg-yellow-800 dark:text-yellow-200',
+  gray: 'bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300',
+  green: 'bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300',
+  yellow: 'bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300',
 }
 
 export default function MonitorStatusLabel({ kvMonitor }) {
   let color = 'gray'
-  let text = 'No data'
+  let text = config.settings.monitorLabelNoData
 
   if (typeof kvMonitor !== 'undefined') {
     if (kvMonitor.lastCheck.operational) {

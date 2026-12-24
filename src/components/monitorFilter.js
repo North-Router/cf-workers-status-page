@@ -4,7 +4,7 @@ const searchIcon = (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 20 20"
-    className="h-7 mx-auto text-gray-300 dark:text-gray-600"
+    className="h-5 mx-auto text-gray-400 dark:text-gray-500"
     fill="currentColor"
   >
     <path d="M9 9a2 2 0 114 0 2 2 0 01-4 0z" />
@@ -36,9 +36,9 @@ export default function MonitorFilter({ active, callback }) {
   }
 
   return (
-    <div className="col-span-6 sm:col-span-3 relative">
+    <div className="relative w-full sm:w-56">
       <input
-        className="block w-full py-2 px-3 border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 rounded-full shadow-xs focus:outline-hidden focus:ring-1 focus:ring-sky-500 focus:border-sky-500 sm:text-sm"
+        className="block w-full py-1.5 pl-3 pr-9 border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-full shadow-xs focus:outline-hidden focus:ring-1 focus:ring-sky-500 focus:border-sky-500 sm:text-sm text-gray-700 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
         type="text"
         value={input}
         onInput={handleInput}

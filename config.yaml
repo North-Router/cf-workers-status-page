@@ -1,5 +1,5 @@
 settings:
-  title: 'NorthRouter Status'
+  title: 'North Router Status'
   url: 'https://status.northrouter.ca' # used for Slack messages - update if the page lands on a different hostname
   logo: logo.png # image in ./public/ folder
   daysInHistogram: 90 # number of days you want to display in histogram

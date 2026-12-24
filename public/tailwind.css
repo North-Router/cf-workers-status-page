@@ -30,42 +30,66 @@
 
 @layer components {
   .card {
-    @apply p-4 bg-white border border-gray-200 dark:bg-gray-700 dark:border-gray-600 shadow-sm rounded-lg p-4 mb-2;
+    @apply bg-white border border-gray-200 dark:bg-gray-800 dark:border-gray-700 shadow-sm rounded-lg;
   }
 
   .pill {
-    @apply px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full;
+    @apply px-2.5 py-1 inline-flex text-xs leading-5 font-semibold rounded-full;
   }
 
   .histogram {
-    @apply h-6 w-full mx-auto;
+    /* fixed integer-px bars AND gaps so nothing renders fractionally;
+       the block is centered and any leftover card width becomes equal
+       side margins instead of uneven gaps. The gap lives INSIDE the
+       hitbox (transparent border on the bar) so hover tooltips do not
+       flicker between bars */
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 7px;
+    grid-auto-rows: 100%;
+    height: 1.75rem;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  @media (max-width: 767px) {
+    .histogram {
+      grid-auto-columns: 3px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .histogram {
+      grid-auto-columns: 9px;
+    }
   }
   .hitbox {
-    align-items: flex-end;
-    box-sizing: border-box;
+    position: relative;
     height: 100%;
-    width: 100%;
-    padding: 1px;
-    border-radius: 3.75px;
   }
   .bar {
-    @apply bg-gray-300 dark:bg-gray-600;
-    padding-bottom: 1px;
+    @apply bg-gray-200 dark:bg-gray-700;
     height: 100%;
-    width: 85%;
-    border-radius: 100px;
+    width: 100%;
+    border-left: 1px solid transparent;
+    background-clip: content-box;
+    border-radius: 1px;
+  }
+  @media (min-width: 1024px) {
+    .bar {
+      border-left-width: 2px;
+    }
   }
 
   .bar.green {
-    @apply bg-green-400 dark:bg-green-700;
+    @apply bg-green-500 dark:bg-green-600;
   }
 
   .bar.red {
-    @apply bg-red-400 dark:bg-red-700;
+    @apply bg-red-500 dark:bg-red-600;
   }
 
   .bar.yellow {
-    @apply bg-yellow-400 dark:bg-yellow-700;
+    @apply bg-amber-400 dark:bg-amber-600;
   }
 
   .tooltip {
@@ -74,7 +98,8 @@
 
   .tooltip .content {
     @apply invisible absolute z-50 inline-block;
-    @apply rounded-lg py-1 px-2 bg-gray-100 dark:bg-gray-800 shadow-sm;
+    @apply rounded-lg py-1 px-2 bg-gray-100 dark:bg-gray-700 shadow-sm;
+    @apply border border-gray-200 dark:border-gray-600;
     @apply opacity-0 transition-all duration-200 scale-50;
   }
 

@@ -45,11 +45,13 @@ export default function ThemeSwitcher() {
     setDark(!darkmode)
   }
 
-  const buttonColor = darkmode ? 'bg-gray-700 focus:ring-gray-700/50' : 'bg-gray-200 focus:ring-gray-200/50'
+  const buttonColor = darkmode
+    ? 'bg-gray-700 focus:ring-gray-700/50'
+    : 'bg-gray-200 focus:ring-gray-200/50'
 
   return (
     <button
-      className={`${buttonColor} rounded-full h-7 w-7 mr-4 focus:outline-hidden focus:ring-2`}
+      className={`${buttonColor} rounded-full h-7 w-7 shrink-0 mr-4 focus:outline-hidden focus:ring-2`}
       onClick={changeTheme}
     >
       {darkmode ? sunIcon : moonIcon}
