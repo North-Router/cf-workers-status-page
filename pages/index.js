@@ -85,7 +85,7 @@ export default function Index({ config, kvMonitors, kvMonitorsLastUpdate }) {
           </div>
           <div>
             <a href="https://northrouter.ca/" target="_blank">
-              NorthRouter
+              North Router
             </a>
           </div>
         </footer>
