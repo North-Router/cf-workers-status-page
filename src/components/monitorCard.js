@@ -25,11 +25,11 @@ export default function MonitorCard({ monitor, data, first }) {
 
   return (
     <div
-      className={`flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6 px-5 py-4 ${
+      className={`flex flex-col md:flex-row md:items-center gap-3 md:gap-6 px-5 py-4 ${
         first ? '' : 'border-t border-gray-100 dark:border-gray-700'
       }`}
     >
-      <div className="sm:w-44 shrink-0">
+      <div className="md:w-40 shrink-0">
         <div className="flex flex-row items-center">
           {monitor.description && (
             <div className="tooltip">
@@ -60,13 +60,15 @@ export default function MonitorCard({ monitor, data, first }) {
         </div>
       </div>
       <div className="flex-1 min-w-0">
-        <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
-        <div className="flex flex-row justify-between items-center text-xs text-gray-400 dark:text-gray-500 mt-1">
-          <div>{config.settings.daysInHistogram} days ago</div>
-          <div>Today</div>
+        <div className="w-fit max-w-full">
+          <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
+          <div className="flex flex-row justify-between items-center text-xs text-gray-400 dark:text-gray-500 mt-1">
+            <div>{config.settings.daysInHistogram} days ago</div>
+            <div>Today</div>
+          </div>
         </div>
       </div>
-      <div className="sm:w-32 shrink-0 flex justify-start sm:justify-end">
+      <div className="md:w-28 shrink-0 flex justify-start md:justify-end">
         <MonitorStatusLabel kvMonitor={data} />
       </div>
     </div>

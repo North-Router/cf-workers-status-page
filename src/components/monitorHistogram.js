@@ -62,10 +62,7 @@ export default function MonitorHistogram({ monitorId, kvMonitor }) {
   }
 
   return (
-    <div
-      key={`${monitorId}-histogram`}
-      className="flex flex-row items-center histogram"
-    >
+    <div key={`${monitorId}-histogram`} className="histogram">
       {content}
     </div>
   )

@@ -38,20 +38,31 @@
   }
 
   .histogram {
-    @apply h-7 w-full mx-auto;
+    /* fixed integer-px columns so every day bar renders the same width
+       (a flex/1fr split over 90 bars gives fractional widths that the
+       browser rounds inconsistently) */
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 3px;
+    grid-auto-rows: 100%;
+    gap: 1px;
+    height: 1.75rem;
+    width: fit-content;
+  }
+  @media (max-width: 767px) {
+    .histogram {
+      grid-auto-columns: 2px;
+    }
   }
   .hitbox {
-    align-items: flex-end;
-    box-sizing: border-box;
+    position: relative;
     height: 100%;
-    width: 100%;
-    padding: 1px;
   }
   .bar {
     @apply bg-gray-200 dark:bg-gray-700;
     height: 100%;
     width: 100%;
-    border-radius: 2px;
+    border-radius: 1px;
   }
 
   .bar.green {
