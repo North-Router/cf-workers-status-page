@@ -56,10 +56,10 @@ export default function Index({ config, kvMonitors, kvMonitorsLastUpdate }) {
           </div>
           <div>
             <a
-              href="https://www.devoplus.com.tr/"
+              href="https://northrouter.ca/"
               target="_blank"
             >
-              Devoplus
+              NorthRouter
             </a>
           </div>
         </div>

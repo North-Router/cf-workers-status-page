@@ -8,9 +8,9 @@
 # deploy.yml'deki action sürümleri. İkincisi atlanırsa action pinleri sessizce
 # bayatlar (bu depoda checkout@v2 + setup-node@v1 + Node 12 böyle kalmıştı).
 #
-# Depoda yalnız `main` dalı var; bu yüzden target-branch verilmedi.
-# Commit mesajında Jira anahtarı bilinçli olarak yok (devoplus-auth ile aynı gerekçe:
-# sabit bir anahtar ilgisiz güncellemeleri yanlış bilete bağlar).
+# Repo only has `main`, so no target-branch is set.
+# No fixed Jira key in commit messages on purpose: a static key would tie
+# unrelated dependency bumps to the wrong ticket.
 version: 2
 updates:
   - package-ecosystem: npm
