@@ -29,7 +29,7 @@ export default function MonitorStatusHeader({
       <div className="flex flex-row justify-between items-center gap-4">
         <div className="flex flex-row items-center font-semibold">
           <span
-            className={`inline-block h-2.5 w-2.5 rounded-full mr-3 ${dot[color]}`}
+            className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full mr-3 ${dot[color]}`}
           />
           {text}
         </div>

@@ -36,7 +36,7 @@ export default function MonitorFilter({ active, callback }) {
   }
 
   return (
-    <div className="relative w-44 sm:w-56">
+    <div className="relative w-full sm:w-56">
       <input
         className="block w-full py-1.5 pl-3 pr-9 border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-800 rounded-full shadow-xs focus:outline-hidden focus:ring-1 focus:ring-sky-500 focus:border-sky-500 sm:text-sm text-gray-700 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500"
         type="text"

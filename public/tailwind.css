@@ -40,12 +40,13 @@
   .histogram {
     /* fixed integer-px bars AND gaps so nothing renders fractionally;
        the block is centered and any leftover card width becomes equal
-       side margins instead of uneven gaps */
+       side margins instead of uneven gaps. The gap lives INSIDE the
+       hitbox (transparent border on the bar) so hover tooltips do not
+       flicker between bars */
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 6px;
+    grid-auto-columns: 7px;
     grid-auto-rows: 100%;
-    gap: 1px;
     height: 1.75rem;
     width: fit-content;
     margin-left: auto;
@@ -53,13 +54,12 @@
   }
   @media (max-width: 767px) {
     .histogram {
-      grid-auto-columns: 2px;
+      grid-auto-columns: 3px;
     }
   }
   @media (min-width: 1024px) {
     .histogram {
-      grid-auto-columns: 7px;
-      gap: 2px;
+      grid-auto-columns: 9px;
     }
   }
   .hitbox {
@@ -70,7 +70,14 @@
     @apply bg-gray-200 dark:bg-gray-700;
     height: 100%;
     width: 100%;
+    border-left: 1px solid transparent;
+    background-clip: content-box;
     border-radius: 1px;
+  }
+  @media (min-width: 1024px) {
+    .bar {
+      border-left-width: 2px;
+    }
   }
 
   .bar.green {
@@ -91,7 +98,8 @@
 
   .tooltip .content {
     @apply invisible absolute z-50 inline-block;
-    @apply rounded-lg py-1 px-2 bg-gray-100 dark:bg-gray-800 shadow-sm;
+    @apply rounded-lg py-1 px-2 bg-gray-100 dark:bg-gray-700 shadow-sm;
+    @apply border border-gray-200 dark:border-gray-600;
     @apply opacity-0 transition-all duration-200 scale-50;
   }
 

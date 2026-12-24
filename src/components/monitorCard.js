@@ -20,8 +20,8 @@ const infoIcon = (
 
 // One row inside the shared services card, Better Stack style: name and
 // status above, full-width uptime bars below. Stacks centered on mobile.
-export default function MonitorCard({ monitor, data, first }) {
-  const uptime = computeUptime(data, config.settings.daysInHistogram)
+export default function MonitorCard({ monitor, data, first, now }) {
+  const uptime = computeUptime(data, config.settings.daysInHistogram, now)
 
   return (
     <div
@@ -54,7 +54,7 @@ export default function MonitorCard({ monitor, data, first }) {
           )}
         </div>
         <div className="flex flex-row items-center gap-2">
-          <div className="text-xs text-gray-400 dark:text-gray-500">
+          <div className="text-xs text-gray-500 dark:text-gray-400">
             {uptime !== null
               ? `${uptime}% uptime (${config.settings.daysInHistogram} days)`
               : config.settings.monitorLabelNoData}
@@ -64,7 +64,7 @@ export default function MonitorCard({ monitor, data, first }) {
       </div>
       <div className="w-fit mx-auto">
         <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
-        <div className="flex flex-row justify-between items-center text-xs text-gray-400 dark:text-gray-500 mt-1">
+        <div className="flex flex-row justify-between items-center text-xs text-gray-500 dark:text-gray-400 mt-1">
           <div>{config.settings.daysInHistogram} days ago</div>
           <div>Today</div>
         </div>
