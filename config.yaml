@@ -1,9 +1,9 @@
 settings:
-  title: 'System Status'
-  url: 'https://status.devo.plus' # used for Slack messages
+  title: 'NorthRouter Status'
+  url: 'https://status.northrouter.ca' # used for Slack messages - update if the page lands on a different hostname
   logo: logo.png # image in ./public/ folder
-  daysInHistogram: 180 # number of days you want to display in histogram
-  collectResponseTimes: true # collects avg response times from CRON locations
+  daysInHistogram: 90 # number of days you want to display in histogram
+  collectResponseTimes: true # collects avg response times from CRON locations (ok for <5 monitors on free tier)
 
   allmonitorsOperational: 'All Systems Operational'
   notAllmonitorsOperational: 'Not All Systems Operational'
@@ -15,43 +15,29 @@ settings:
   dayInHistogramNotOperational: ' incident(s)' # xx incident(s) recorded
 
 monitors:
-  - id: lb-devoplus-com-tr
-    name: Devoplus Load Balancer
-    url: 'https://lb.devoplus.com.tr/'
+  - id: northrouter-ca
+    name: Website
+    description: 'northrouter.ca main site'
+    url: 'https://northrouter.ca/'
+    method: GET
+    expectStatus: 200
+    linkable: true
+    followRedirect: false
+
+  - id: app-northrouter-ca
+    name: Dashboard
+    description: 'NorthRouter dashboard'
+    url: 'https://app.northrouter.ca'
+    method: GET
+    expectStatus: 200
+    linkable: true
+    followRedirect: false
+
+  - id: api-northrouter-ca
+    name: API
+    description: 'NorthRouter API health endpoint'
+    url: 'https://api.northrouter.ca/api/v1/health'
     method: GET
     expectStatus: 200
     linkable: false
     followRedirect: false
-
-  - id: api-devoplus-com-tr
-    name: Devoplus API
-    url: 'https://api.devoplus.com.tr/'
-    method: GET
-    expectStatus: 401
-    linkable: false
-    followRedirect: false
-
-  - id: portal-devoplus-com-tr
-    name: Devoplus Portal
-    url: 'https://portal.devoplus.com.tr/'
-    method: GET
-    expectStatus: 200
-    linkable: false
-    followRedirect: false
-
-  - id: sso-devoplus-com-tr
-    name: Devoplus SSO
-    url: 'https://sso.devoplus.com.tr/'
-    method: GET
-    expectStatus: 200
-    linkable: false
-    followRedirect: false
-
-  - id: url-shortener
-    name: URL Shortener Service
-    url: 'https://dvp.ls/'
-    method: GET
-    expectStatus: 200
-    linkable: false
-    followRedirect: true
-

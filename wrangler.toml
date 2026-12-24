@@ -17,7 +17,9 @@ watch_dir = ["src", "pages", "public", "config.yaml"]
 directory = "./out"
 
 [triggers]
-crons = ["* * * * *"]
+# */5 keeps KV writes at 288/day, well inside the Workers free tier (1,000 KV writes/day).
+# The upstream default of every minute (1,440/day) exceeds the free KV quota.
+crons = ["*/5 * * * *"]
 
 # No id on purpose: on `wrangler deploy` / `versions upload` Wrangler 4 reuses
 # the KV_STATUS_PAGE binding the deployed Worker already has, so the live data

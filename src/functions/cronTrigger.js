@@ -50,13 +50,25 @@ export async function processCronTrigger(env, ctx) {
       },
     }
 
-    // Perform a check and measure time
+    // Perform a check and measure time. A failed or hanging fetch must not
+    // abort the whole cron run (that would freeze the page and re-fire alerts
+    // for every earlier monitor), so record it as a down check instead.
     const requestStartTime = Date.now()
-    const checkResponse = await fetch(monitor.url, init)
+    let checkResponse
+    let checkError = null
+    try {
+      checkResponse = await fetch(monitor.url, {
+        ...init,
+        signal: AbortSignal.timeout(30000),
+      })
+    } catch (e) {
+      checkError = e && e.name === 'TimeoutError' ? 'timeout after 30s' : String(e)
+    }
     const requestTime = Math.round(Date.now() - requestStartTime)
 
     // Determine whether operational and status changed
     const monitorOperational =
+      checkError === null &&
       checkResponse.status === (monitor.expectStatus || 200)
     const monitorStatusChanged =
       monitorsState.monitors[monitor.id].lastCheck.operational !==
@@ -64,8 +76,8 @@ export async function processCronTrigger(env, ctx) {
 
     // Save monitor's last check response status
     monitorsState.monitors[monitor.id].lastCheck = {
-      status: checkResponse.status,
-      statusText: checkResponse.statusText,
+      status: checkError === null ? checkResponse.status : 0,
+      statusText: checkError === null ? checkResponse.statusText : checkError,
       operational: monitorOperational,
     }
 
