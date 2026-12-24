@@ -18,18 +18,18 @@ const infoIcon = (
   </svg>
 )
 
-// One row inside the shared services card: name + uptime on the left,
-// histogram on the right, status pill on the far edge
+// One row inside the shared services card, Better Stack style: name and
+// status above, full-width uptime bars below. Stacks centered on mobile.
 export default function MonitorCard({ monitor, data, first }) {
   const uptime = computeUptime(data, config.settings.daysInHistogram)
 
   return (
     <div
-      className={`flex flex-col md:flex-row md:items-center gap-3 md:gap-6 px-5 py-4 ${
+      className={`px-5 py-4 ${
         first ? '' : 'border-t border-gray-100 dark:border-gray-700'
       }`}
     >
-      <div className="md:w-40 shrink-0">
+      <div className="flex flex-col items-center gap-1.5 md:flex-row md:justify-between md:items-center md:gap-3 mb-2">
         <div className="flex flex-row items-center">
           {monitor.description && (
             <div className="tooltip">
@@ -53,23 +53,19 @@ export default function MonitorCard({ monitor, data, first }) {
             </span>
           )}
         </div>
-        <div className="text-xs text-gray-400 dark:text-gray-500 mt-0.5 ml-[22px]">
-          {uptime !== null
-            ? `${uptime}% uptime (${config.settings.daysInHistogram} days)`
-            : config.settings.monitorLabelNoData}
-        </div>
-      </div>
-      <div className="flex-1 min-w-0">
-        <div className="w-fit max-w-full">
-          <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
-          <div className="flex flex-row justify-between items-center text-xs text-gray-400 dark:text-gray-500 mt-1">
-            <div>{config.settings.daysInHistogram} days ago</div>
-            <div>Today</div>
+        <div className="flex flex-row items-center gap-2">
+          <div className="text-xs text-gray-400 dark:text-gray-500">
+            {uptime !== null
+              ? `${uptime}% uptime (${config.settings.daysInHistogram} days)`
+              : config.settings.monitorLabelNoData}
           </div>
+          <MonitorStatusLabel kvMonitor={data} />
         </div>
       </div>
-      <div className="md:w-28 shrink-0 flex justify-start md:justify-end">
-        <MonitorStatusLabel kvMonitor={data} />
+      <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
+      <div className="flex flex-row justify-between items-center text-xs text-gray-400 dark:text-gray-500 mt-1">
+        <div>{config.settings.daysInHistogram} days ago</div>
+        <div>Today</div>
       </div>
     </div>
   )
