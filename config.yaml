@@ -48,6 +48,6 @@ monitors:
     description: 'temporary - always 404s to trigger an alert'
     url: 'https://northrouter.ca/statuspage-alert-test-404'
     method: GET
-    expectStatus: 200
+    expectStatus: 404
     linkable: false
     followRedirect: false
