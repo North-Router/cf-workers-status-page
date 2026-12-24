@@ -4,7 +4,7 @@ settings:
   logo: logo.png # image in ./public/ folder
   daysInHistogram: 90 # number of days you want to display in histogram
   collectResponseTimes: true # collects avg response times from CRON locations (ok for <5 monitors on free tier)
-  slackChannel: '#ops' # channel the status bot posts alerts to (needs SECRET_SLACK_BOT_TOKEN)
+  slackChannel: '#north-router-status' # channel the status bot posts alerts to (needs SECRET_SLACK_BOT_TOKEN)
 
   allmonitorsOperational: 'All Systems Operational'
   notAllmonitorsOperational: 'Not All Systems Operational'
@@ -38,6 +38,15 @@ monitors:
     name: API
     description: 'NorthRouter API health endpoint'
     url: 'https://api.northrouter.ca/api/v1/health'
+    method: GET
+    expectStatus: 200
+    linkable: false
+
+  # TEMPORARY: fires a down-alert to prove the Slack pipe; remove after test.
+  - id: slack-alert-test
+    name: Slack Alert Test
+    description: 'temporary - always 404s to trigger an alert'
+    url: 'https://northrouter.ca/statuspage-alert-test-404'
     method: GET
     expectStatus: 200
     linkable: false
