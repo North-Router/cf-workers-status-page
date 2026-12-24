@@ -62,10 +62,12 @@ export default function MonitorCard({ monitor, data, first }) {
           <MonitorStatusLabel kvMonitor={data} />
         </div>
       </div>
-      <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
-      <div className="flex flex-row justify-between items-center text-xs text-gray-400 dark:text-gray-500 mt-1">
-        <div>{config.settings.daysInHistogram} days ago</div>
-        <div>Today</div>
+      <div className="w-fit mx-auto">
+        <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
+        <div className="flex flex-row justify-between items-center text-xs text-gray-400 dark:text-gray-500 mt-1">
+          <div>{config.settings.daysInHistogram} days ago</div>
+          <div>Today</div>
+        </div>
       </div>
     </div>
   )

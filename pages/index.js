@@ -24,7 +24,7 @@ export default function Index({ config, kvMonitors, kvMonitorsLastUpdate }) {
 
   return (
     <div className="min-h-screen">
-      <div className="container mx-auto max-w-3xl px-4 pb-10">
+      <div className="container mx-auto max-w-4xl px-4 pb-10">
         <header className="flex flex-row justify-between items-center gap-4 py-6 mb-6 border-b border-gray-200 dark:border-gray-700">
           <div className="flex flex-row items-center">
             <img className="h-9 w-auto" src={config.settings.logo} />
