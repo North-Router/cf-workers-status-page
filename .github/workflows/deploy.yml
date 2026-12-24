@@ -57,7 +57,7 @@ jobs:
         fi
         [ -n "$KV_NAMESPACE_ID" ] || { echo "KV_STATUS_PAGE namespace not found"; exit 1; }
         echo "KV_NAMESPACE_ID=${KV_NAMESPACE_ID}" >> "$GITHUB_ENV"
-        printf '\n[env.production]\nkv_namespaces = [{binding="KV_STATUS_PAGE", id="%s"}]\n' "${KV_NAMESPACE_ID}" >> wrangler.toml
+        printf '\n[env.production]\nkv_namespaces = [{binding="KV_STATUS_PAGE", id="%s"}]\nroutes = [{ pattern = "status.northrouter.ca", custom_domain = true }]\n' "${KV_NAMESPACE_ID}" >> wrangler.toml
     - name: Publish
       uses: cloudflare/wrangler-action@v4
       with:
