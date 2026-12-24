@@ -84,8 +84,8 @@ export async function processCronTrigger(env, ctx) {
     // Send Slack message on monitor change
     if (
       monitorStatusChanged &&
-      typeof env.SECRET_SLACK_WEBHOOK_URL !== 'undefined' &&
-      env.SECRET_SLACK_WEBHOOK_URL !== 'default-gh-action-secret'
+      typeof env.SECRET_SLACK_BOT_TOKEN !== 'undefined' &&
+      env.SECRET_SLACK_BOT_TOKEN !== 'default-gh-action-secret'
     ) {
       ctx.waitUntil(notifySlack(env, monitor, monitorOperational))
     }

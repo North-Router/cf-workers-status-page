@@ -4,6 +4,7 @@ settings:
   logo: logo.png # image in ./public/ folder
   daysInHistogram: 90 # number of days you want to display in histogram
   collectResponseTimes: true # collects avg response times from CRON locations (ok for <5 monitors on free tier)
+  slackChannel: '#ops' # channel the status bot posts alerts to (needs SECRET_SLACK_BOT_TOKEN)
 
   allmonitorsOperational: 'All Systems Operational'
   notAllmonitorsOperational: 'Not All Systems Operational'

@@ -65,14 +65,14 @@ jobs:
         accountId: ${{ secrets.CF_ACCOUNT_ID }}
         packageManager: yarn
         secrets: |
-          SECRET_SLACK_WEBHOOK_URL
+          SECRET_SLACK_BOT_TOKEN
           SECRET_TELEGRAM_API_TOKEN
           SECRET_TELEGRAM_CHAT_ID
           SECRET_DISCORD_WEBHOOK_URL
         environment: production
       env:
         # the Worker skips notifications that still carry this placeholder
-        SECRET_SLACK_WEBHOOK_URL: ${{ secrets.SECRET_SLACK_WEBHOOK_URL || 'default-gh-action-secret' }}
+        SECRET_SLACK_BOT_TOKEN: ${{ secrets.SECRET_SLACK_BOT_TOKEN || 'default-gh-action-secret' }}
         SECRET_TELEGRAM_API_TOKEN: ${{ secrets.SECRET_TELEGRAM_API_TOKEN || 'default-gh-action-secret' }}
         SECRET_TELEGRAM_CHAT_ID: ${{ secrets.SECRET_TELEGRAM_CHAT_ID || 'default-gh-action-secret' }}
         SECRET_DISCORD_WEBHOOK_URL: ${{ secrets.SECRET_DISCORD_WEBHOOK_URL || 'default-gh-action-secret' }}

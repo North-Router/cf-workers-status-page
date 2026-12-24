@@ -33,43 +33,55 @@ export async function setKV(env, key, value, metadata, expirationTtl) {
 }
 
 export async function notifySlack(env, monitor, operational) {
-  const payload = {
-    attachments: [
-      {
-        fallback: `Monitor ${monitor.name} changed status to ${getOperationalLabel(operational)}`,
-        color: operational ? '#36a64f' : '#f2c744',
-        blocks: [
-          {
-            type: 'section',
-            text: {
-              type: 'mrkdwn',
-              text: `Monitor *${
-                monitor.name
-              }* changed status to *${getOperationalLabel(operational)}*`,
-            },
-          },
-          {
-            type: 'context',
-            elements: [
-              {
-                type: 'mrkdwn',
-                text: `${operational ? ':white_check_mark:' : ':x:'} \`${
-                  monitor.method ? monitor.method : 'GET'
-                } ${monitor.url}\` - :eyes: <${
-                  config.settings.url
-                }|Status Page>`,
-              },
-            ],
-          },
-        ],
+  // Modern Slack app path: bot token + chat.postMessage (classic incoming
+  // webhooks are discontinued). Needs SECRET_SLACK_BOT_TOKEN (xoxb-...) and
+  // settings.slackChannel in config.yaml.
+  const blocks = [
+    {
+      type: 'section',
+      text: {
+        type: 'mrkdwn',
+        text: `Monitor *${
+          monitor.name
+        }* changed status to *${getOperationalLabel(operational)}*`,
       },
-    ],
-  }
-  return fetch(env.SECRET_SLACK_WEBHOOK_URL, {
-    body: JSON.stringify(payload),
+    },
+    {
+      type: 'context',
+      elements: [
+        {
+          type: 'mrkdwn',
+          text: `${operational ? ':white_check_mark:' : ':x:'} \`${
+            monitor.method ? monitor.method : 'GET'
+          } ${monitor.url}\` - :eyes: <${
+            config.settings.url
+          }|Status Page>`,
+        },
+      ],
+    },
+  ]
+  const resp = await fetch('https://slack.com/api/chat.postMessage', {
+    body: JSON.stringify({
+      channel: config.settings.slackChannel,
+      text: `Monitor ${monitor.name} changed status to ${getOperationalLabel(operational)}`,
+      blocks,
+    }),
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${env.SECRET_SLACK_BOT_TOKEN}`,
+    },
   })
+  // Slack returns HTTP 200 even on failures (ok:false) - check both,
+  // without logging the token.
+  if (!resp.ok) {
+    console.log(`Slack notification failed, HTTP ${resp.status}: ${await resp.text()}`)
+    return
+  }
+  const body = await resp.json()
+  if (!body.ok) {
+    console.log(`Slack notification rejected: ${body.error}`)
+  }
 }
 
 export async function notifyTelegram(env, monitor, operational) {
