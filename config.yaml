@@ -41,13 +41,3 @@ monitors:
     method: GET
     expectStatus: 200
     linkable: false
-
-  # TEMPORARY: fires a down-alert to prove the Slack pipe; remove after test.
-  - id: slack-alert-test
-    name: Slack Alert Test
-    description: 'temporary - always 404s to trigger an alert'
-    url: 'https://northrouter.ca/statuspage-alert-test-404'
-    method: GET
-    expectStatus: 200
-    linkable: false
-    followRedirect: false
