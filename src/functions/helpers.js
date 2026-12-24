@@ -158,8 +158,14 @@ export function useIsClient() {
 }
 
 export async function getCheckLocation() {
-  const res = await fetch('https://cloudflare-dns.com/dns-query', {
-    method: 'OPTIONS',
-  })
-  return res.headers.get('cf-ray').split('-')[1]
+  // used only for display ("checked from X"); never let it abort a cron run
+  try {
+    const res = await fetch('https://cloudflare-dns.com/dns-query', {
+      method: 'OPTIONS',
+      signal: AbortSignal.timeout(5000),
+    })
+    return (res.headers.get('cf-ray') || '-ERR').split('-')[1]
+  } catch (e) {
+    return 'ERR'
+  }
 }
