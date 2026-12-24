@@ -63,7 +63,7 @@ export default function MonitorCard({ monitor, data, first, now }) {
         </div>
       </div>
       <div className="w-fit mx-auto">
-        <MonitorHistogram monitorId={monitor.id} kvMonitor={data} />
+        <MonitorHistogram monitorId={monitor.id} kvMonitor={data} now={now} />
         <div className="flex flex-row justify-between items-center text-xs text-gray-500 dark:text-gray-400 mt-1">
           <div>{config.settings.daysInHistogram} days ago</div>
           <div>Today</div>

@@ -24,7 +24,7 @@ export default function Index({ config, kvMonitors, kvMonitorsLastUpdate }) {
   const degraded = !kvMonitorsLastUpdate.allOperational
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen overflow-x-clip">
       <div className="container mx-auto max-w-4xl px-4 pb-10">
         <header className="flex flex-col items-start gap-3 sm:flex-row sm:justify-between sm:items-center sm:gap-4 py-6 mb-6 border-b border-gray-200 dark:border-gray-700">
           <div className="flex flex-row items-center">
@@ -33,7 +33,7 @@ export default function Index({ config, kvMonitors, kvMonitorsLastUpdate }) {
               {config.settings.title}
             </h1>
           </div>
-          <div className="flex flex-row items-center gap-3">
+          <div className="flex flex-row items-center gap-3 w-full sm:w-auto">
             {isClient && <ThemeSwitcher />}
             <MonitorFilter active={slash} callback={filterByTerm} />
           </div>
@@ -42,13 +42,13 @@ export default function Index({ config, kvMonitors, kvMonitorsLastUpdate }) {
           kvMonitorsLastUpdate={kvMonitorsLastUpdate}
           degraded={degraded}
         />
-        <div className="flex flex-row justify-between items-center mt-8 mb-3 text-sm font-semibold text-gray-500 dark:text-gray-400">
+        <div className="flex flex-row justify-between items-center mt-8 mb-3 text-sm font-semibold text-gray-600 dark:text-gray-400">
           <h2 className="text-inherit">Current status by service</h2>
           <div
             className={
               degraded
                 ? 'text-amber-700 dark:text-amber-400'
-                : 'text-green-700 dark:text-green-400'
+                : 'text-green-800 dark:text-green-400'
             }
           >
             {degraded
@@ -74,7 +74,7 @@ export default function Index({ config, kvMonitors, kvMonitorsLastUpdate }) {
             )
           })}
         </div>
-        <footer className="flex flex-row justify-between mt-6 text-sm text-gray-500 dark:text-gray-400">
+        <footer className="flex flex-row justify-between mt-6 text-sm text-gray-600 dark:text-gray-400">
           <div>
             Powered by{' '}
             <a href="https://workers.cloudflare.com/" target="_blank">
